@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riddhi &amp; Sanket | Wedding Invitation</title>
+    <meta
+      name="description"
+      content="Riddhi & Sanket are getting married on 2 February 2027. Join our celebrations."
+    />
+    <meta name="theme-color" content="#702d3c" />
+
+    <!-- Google Fonts matching the script & serif elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Subtle Falling Petals Layer -->
+    <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
+
+    <main id="main">
+      <!-- ==================== HERO / HEADER SECTION ==================== -->
+      <section class="floral-hero" aria-labelledby="couple-names">
+        <!-- 1. Hero Background Image Placeholder -->
+        <div class="floral-hero-background" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/header_bg.webp" />
+            <img
+              class="hero-background-image"
+              src="assets/header_bg.webp"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+          </picture>
+          <!-- <div class="hero-bg-overlay"></div> -->
+        </div>
+
+        <!-- 2. Four Floral Corner Artwork Placeholders -->
+        <div class="floral-hero-corners" aria-hidden="true">
+          <img
+            class="hero-corner hero-corner--tl"
+            src="assets/header_bg_1.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="hero-corner hero-corner--tr"
+            src="assets/header_bg_2.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="hero-corner hero-corner--bl"
+            src="assets/header_bg_4.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="hero-corner hero-corner--br"
+            src="assets/header_bg_3.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+        </div>
+
+        <!-- 3. Main Two-Column Hero Grid -->
+        <div class="floral-hero-grid">
+          <!-- Left Column: Blessing, Names, Date/Location, Countdown -->
+          <div class="floral-hero-copy">
+            <!-- Lord Ganesha Blessing -->
+            <div class="hero-blessing">
+              <img
+                class="hero-ganesha"
+                src="assets/lord_ganesha.svg"
+                alt="Lord Ganesha"
+                onerror="
+                  this.outerHTML =
+                    '<div class=\'img-placeholder-badge\'>Ganesha SVG</div>'
+                "
+              />
+              <p>|| Shri Ganeshay Namah ||</p>
+            </div>
+
+            <div class="hero-divider-ornament" aria-hidden="true">
+              <span></span>
+            </div>
+
+            <!-- Couple Names -->
+            <h1 class="hero-names-title" id="couple-names">
+              <span class="hero-names-bride">Riddhi</span>
+              <span class="hero-names-amp">&amp;</span>
+              <span class="hero-names-groom">Sanket</span>
+            </h1>
+
+            <p class="hero-preamble">Are Getting Married</p>
+            <p class="hero-hashtag">#SanketKiRiddhi</p>
+
+            <div class="hero-divider-ornament" aria-hidden="true">
+              <span></span>
+            </div>
+
+            <!-- Date & City Row -->
+            <div class="hero-icon-row">
+              <span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"
+                  ></path>
+                </svg>
+                Tuesday, 02 February 2027
+              </span>
+              <span class="hero-icon-row__sep" aria-hidden="true"></span>
+              <span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                  ></path>
+                </svg>
+                Dhanbad, Jharkhand
+              </span>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <section
+              class="wedding-countdown"
+              data-wedding-countdown
+              data-countdown-target="2027-02-02T18:00:00+05:30"
+              aria-label="Wedding countdown"
+            >
+              <div class="countdown-values" data-countdown-values role="timer">
+                <div class="countdown-cell">
+                  <span class="countdown-value" data-countdown-unit="days"
+                    >00</span
+                  >
+                  <span class="countdown-label">days</span>
+                </div>
+                <div class="countdown-cell">
+                  <span class="countdown-value" data-countdown-unit="hours"
+                    >00</span
+                  >
+                  <span class="countdown-label">hours</span>
+                </div>
+                <div class="countdown-cell">
+                  <span class="countdown-value" data-countdown-unit="minutes"
+                    >00</span
+                  >
+                  <span class="countdown-label">minutes</span>
+                </div>
+                <div class="countdown-cell">
+                  <span class="countdown-value" data-countdown-unit="seconds"
+                    >00</span
+                  >
+                  <span class="countdown-label">seconds</span>
+                </div>
+              </div>
+              <p
+                class="countdown-finished"
+                data-countdown-finished
+                hidden
+                role="status"
+              >
+                Let the celebrations begin!
+              </p>
+              <p class="countdown-heading">Until our wedding</p>
+            </section>
+          </div>
+
+          <!-- Right Column: Couple 3D Illustration Placeholder -->
+          <div class="floral-hero-portrait">
+            <div class="hero-portrait-frame">
+              <img
+                class="hero-characters-img"
+                src="assets/header.webp"
+                alt="Illustration of Riddhi and Sanket"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                "
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Scroll Down Prompt -->
+        <a class="hero-scroll-down" href="#invitation">
+          <span>Scroll Down</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </a>
+      </section>
+
+      <!-- Placeholder anchor for the next section -->
+      <!-- ==================== FAMILY INVITATION SECTION ==================== -->
+      <section
+        class="inv-wrap"
+        id="invitation"
+        aria-label="An invitation from our families"
+      >
+        <div class="inv-card">
+          <!-- Four Floral Corner Artwork Placeholders -->
+          <img
+            class="inv-corner inv-corner--tl"
+            src="assets/invitation_bg_1.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="inv-corner inv-corner--tr"
+            src="assets/invitation_bg_2.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="inv-corner inv-corner--bl"
+            src="assets/invitation_bg_3.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="inv-corner inv-corner--br"
+            src="assets/invitation_bg_4.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+
+          <div class="inv-card__inner">
+            <p class="inv-preamble">
+              Together with our families<br />
+              We joyfully invite you to<br />
+              Celebrate the wedding of
+            </p>
+
+            <h2 class="inv-names">
+              <span class="inv-names__line">Riddhi</span>
+              <span class="inv-names__amp">&amp;</span>
+              <span class="inv-names__line">Sanket</span>
+            </h2>
+
+            <div class="inv-heart-divider" aria-hidden="true">
+              <span></span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+                ></path>
+              </svg>
+              <span></span>
+            </div>
+
+            <div class="inv-families-wrap">
+              <p class="inv-families__label-center">
+                With love &amp; blessings of
+              </p>
+
+              <div class="inv-families">
+                <div class="inv-families__side">
+                  <p class="inv-families__names">Bride&#39;s Parents</p>
+                  <p class="inv-families__role">Bride&#39;s parents</p>
+                </div>
+                <div class="inv-families__sep" aria-hidden="true"></div>
+                <div class="inv-families__side">
+                  <p class="inv-families__names">Groom&#39;s Parents</p>
+                  <p class="inv-families__role">Groom&#39;s parents</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="inv-detail">
+              <p class="inv-detail__main">Tuesday, 02 February 2027</p>
+              <p class="inv-detail__sub">6:00 pm onwards</p>
+            </div>
+
+            <div class="inv-detail inv-detail--venue">
+              <p class="inv-detail__main inv-detail__venue-lines">
+                Dhanbad, Jharkhand
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== THE CELEBRATIONS SECTION ==================== -->
+      <section
+        id="celebrations"
+        class="floral-celebrations"
+        aria-labelledby="celebrations-title"
+      >
+        <!-- 1. Celebrations Intro & Jump Navigation Card -->
+        <div class="celebrations-shell">
+          <div class="celebrations-shell__motif" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <p class="floral-section-label">The Celebrations</p>
+          <h2 id="celebrations-title">Join us for every celebration.</h2>
+          <p class="celebrations-introduction">
+            We&#39;re eagerly waiting to celebrate with you. Join us for good
+            company, plenty of laughter, and moments worth sharing.
+          </p>
+
+          <nav class="floral-event-nav" aria-label="Jump to an event">
+            <a
+              href="#sagaai"
+              style="--event-nav-accent: #7e22ce; --event-nav-bg: #f5ecff"
+              >Sagaai</a
+            >
+            <a
+              href="#haldi"
+              style="--event-nav-accent: #d97706; --event-nav-bg: #fffbeb"
+              >Haldi</a
+            >
+            <a
+              href="#garba"
+              style="--event-nav-accent: #5b21b6; --event-nav-bg: #f4e9ff"
+              >Garba Night</a
+            >
+            <a
+              href="#satak"
+              style="--event-nav-accent: #0f766e; --event-nav-bg: #e6fffb"
+              >Satak</a
+            >
+            <a
+              href="#shaadi"
+              style="--event-nav-accent: #be185d; --event-nav-bg: #fdece0"
+              >Wedding</a
+            >
+            <a
+              href="#reception"
+              style="--event-nav-accent: #17365d; --event-nav-bg: #eef3fa"
+              >Reception</a
+            >
+          </nav>
+        </div>
+
+        <!-- 2. Individual Event Cards List -->
+        <div class="floral-event-list">
+          <!-- EVENT 1: SAGAAI (ENGAGEMENT) -->
+          <article
+            id="sagaai"
+            class="ec-card"
+            style="
+              --ec-bg: #f6eeff;
+              --ec-accent: #7e22ce;
+              --ec-on-accent: #ffffff;
+            "
+            aria-labelledby="sagaai-title"
+          >
+            <img
+              class="ec-corner ec-corner--tl"
+              src="assets/garba_bg_1.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--tr"
+              src="assets/garba_bg_2.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--bl"
+              src="assets/garba_bg_4.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--br"
+              src="assets/garba_bg_3.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+
+            <div class="ec-layout">
+              <div class="ec-title-section">
+                <p class="ec-preamble">&middot; Wedding Event &middot;</p>
+                <h3 id="sagaai-title" class="ec-event-name">Sagaai</h3>
+                <p class="ec-description ec-description--desktop">
+                  Join us as we exchange rings and begin our forever.
+                </p>
+              </div>
+
+              <div class="ec-image-panel">
+                <img
+                  class="ec-characters"
+                  src="assets/sagaai.webp"
+                  alt="Couple celebrating Sagaai"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+
+              <p class="ec-description ec-description--mobile">
+                Join us as we exchange rings and begin our forever.
+              </p>
+
+              <div class="ec-details-section">
+                <div class="ec-details">
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <rect x="4" y="6" width="16" height="14" rx="3"></rect>
+                        <path
+                          d="M8 3.8v4.4M16 3.8v4.4M4 10h16"
+                          stroke-linecap="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Date</span>
+                      <time
+                        class="ec-detail-value"
+                        datetime="2027-02-01T11:30:00+05:30"
+                        >01 February 2027</time
+                      >
+                    </div>
+                  </div>
+
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <circle cx="12" cy="12" r="8.5"></circle>
+                        <path
+                          d="M12 7.8V12l3 1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Time</span>
+                      <span class="ec-detail-value">11:30 am onwards</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 2: HALDI -->
+          <article
+            id="haldi"
+            class="ec-card"
+            style="
+              --ec-bg: #fffbeb;
+              --ec-accent: #eab308;
+              --ec-on-accent: #1f1600;
+            "
+            aria-labelledby="haldi-title"
+          >
+            <img
+              class="ec-corner ec-corner--tl"
+              src="assets/haldi_bg_1.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--tr"
+              src="assets/haldi_bg_2.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--bl"
+              src="assets/haldi_bg_4.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--br"
+              src="assets/haldi_bg_3.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+
+            <div class="ec-layout">
+              <div class="ec-title-section">
+                <p class="ec-preamble">&middot; Wedding Event &middot;</p>
+                <h3 id="haldi-title" class="ec-event-name">Haldi</h3>
+                <p class="ec-description ec-description--desktop">
+                  Join us for our Haldi celebration.
+                </p>
+              </div>
+
+              <div class="ec-image-panel">
+                <img
+                  class="ec-characters"
+                  src="assets/haldi.webp"
+                  alt="Couple celebrating Haldi"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+
+              <p class="ec-description ec-description--mobile">
+                Join us for our Haldi celebration.
+              </p>
+
+              <div class="ec-details-section">
+                <div class="ec-details">
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <rect x="4" y="6" width="16" height="14" rx="3"></rect>
+                        <path
+                          d="M8 3.8v4.4M16 3.8v4.4M4 10h16"
+                          stroke-linecap="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Date</span>
+                      <time
+                        class="ec-detail-value"
+                        datetime="2027-02-01T15:00:00+05:30"
+                        >01 February 2027</time
+                      >
+                    </div>
+                  </div>
+
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <circle cx="12" cy="12" r="8.5"></circle>
+                        <path
+                          d="M12 7.8V12l3 1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Time</span>
+                      <span class="ec-detail-value"
+                        >3:00 pm &ndash; 5:30 pm</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 3: GARBA / SANGEET -->
+          <article
+            id="garba"
+            class="ec-card"
+            style="
+              --ec-bg: #f4e9ff;
+              --ec-accent: #5b21b6;
+              --ec-on-accent: #ffffff;
+            "
+            aria-labelledby="garba-title"
+          >
+            <img
+              class="ec-corner ec-corner--tl"
+              src="assets/garba_bg_1.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--tr"
+              src="assets/garba_bg_2.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--bl"
+              src="assets/garba_bg_4.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--br"
+              src="assets/garba_bg_3.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+
+            <div class="ec-layout">
+              <div class="ec-title-section">
+                <p class="ec-preamble">&middot; Wedding Event &middot;</p>
+                <h3 id="garba-title" class="ec-event-name">Garba Night</h3>
+                <p class="ec-description ec-description--desktop">
+                  Join us for an evening of music, dance, and Garba.
+                </p>
+              </div>
+
+              <div class="ec-image-panel">
+                <img
+                  class="ec-characters"
+                  src="assets/garba.webp"
+                  alt="Couple celebrating Garba"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+
+              <p class="ec-description ec-description--mobile">
+                Join us for an evening of music, dance, and Garba.
+              </p>
+
+              <div class="ec-details-section">
+                <div class="ec-details">
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <rect x="4" y="6" width="16" height="14" rx="3"></rect>
+                        <path
+                          d="M8 3.8v4.4M16 3.8v4.4M4 10h16"
+                          stroke-linecap="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Date</span>
+                      <time
+                        class="ec-detail-value"
+                        datetime="2027-02-01T19:30:00+05:30"
+                        >01 February 2027</time
+                      >
+                    </div>
+                  </div>
+
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <circle cx="12" cy="12" r="8.5"></circle>
+                        <path
+                          d="M12 7.8V12l3 1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Time</span>
+                      <span class="ec-detail-value"
+                        >7:30 pm &ndash; 11:30 pm</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 4: SHAADI / WEDDING -->
+          <article
+            id="shaadi"
+            class="ec-card"
+            style="
+              --ec-bg: #fdece0;
+              --ec-accent: #be185d;
+              --ec-on-accent: #ffffff;
+            "
+            aria-labelledby="shaadi-title"
+          >
+            <img
+              class="ec-corner ec-corner--tl"
+              src="assets/wedding_bg_1.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--tr"
+              src="assets/wedding_bg_2.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--bl"
+              src="assets/wedding_bg_4.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--br"
+              src="assets/wedding_bg_3.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+
+            <div class="ec-layout">
+              <div class="ec-title-section">
+                <p class="ec-preamble">&middot; Wedding Event &middot;</p>
+                <h3 id="shaadi-title" class="ec-event-name">Wedding</h3>
+                <p class="ec-description ec-description--desktop">
+                  Join us as we tie the knot and celebrate our wedding.
+                </p>
+              </div>
+
+              <div class="ec-image-panel">
+                <img
+                  class="ec-characters"
+                  src="assets/wedding.webp"
+                  alt="Couple celebrating Wedding"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+
+              <p class="ec-description ec-description--mobile">
+                Join us as we tie the knot and celebrate our wedding.
+              </p>
+
+              <div class="ec-details-section">
+                <div class="ec-details">
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <rect x="4" y="6" width="16" height="14" rx="3"></rect>
+                        <path
+                          d="M8 3.8v4.4M16 3.8v4.4M4 10h16"
+                          stroke-linecap="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Date</span>
+                      <time
+                        class="ec-detail-value"
+                        datetime="2027-02-02T18:00:00+05:30"
+                        >02 February 2027</time
+                      >
+                    </div>
+                  </div>
+
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <circle cx="12" cy="12" r="8.5"></circle>
+                        <path
+                          d="M12 7.8V12l3 1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Time</span>
+                      <span class="ec-detail-value">6:00 pm onwards</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 5: RECEPTION -->
+          <article
+            id="reception"
+            class="ec-card"
+            style="
+              --ec-bg: #eef3fa;
+              --ec-accent: #17365d;
+              --ec-on-accent: #ffffff;
+            "
+            aria-labelledby="reception-title"
+          >
+            <img
+              class="ec-corner ec-corner--tl"
+              src="assets/reception_bg_1.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--tr"
+              src="assets/reception_bg_2.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--bl"
+              src="assets/reception_bg_4.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+            <img
+              class="ec-corner ec-corner--br"
+              src="assets/reception_bg_3.webp"
+              alt=""
+              onerror="this.classList.add('is-placeholder')"
+            />
+
+            <div class="ec-layout">
+              <div class="ec-title-section">
+                <p class="ec-preamble">&middot; Wedding Event &middot;</p>
+                <h3 id="reception-title" class="ec-event-name">Reception</h3>
+                <p class="ec-description ec-description--desktop">
+                  Join us for our Reception celebration.
+                </p>
+              </div>
+
+              <div class="ec-image-panel">
+                <img
+                  class="ec-characters"
+                  src="assets/reception.webp"
+                  alt="Couple celebrating Reception"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+
+              <p class="ec-description ec-description--mobile">
+                Join us for our Reception celebration.
+              </p>
+
+              <div class="ec-details-section">
+                <div class="ec-details">
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <rect x="4" y="6" width="16" height="14" rx="3"></rect>
+                        <path
+                          d="M8 3.8v4.4M16 3.8v4.4M4 10h16"
+                          stroke-linecap="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Date</span>
+                      <time
+                        class="ec-detail-value"
+                        datetime="2027-02-02T19:30:00+05:30"
+                        >02 February 2027</time
+                      >
+                    </div>
+                  </div>
+
+                  <div class="ec-detail-row">
+                    <div class="ec-icon-wrap" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      >
+                        <circle cx="12" cy="12" r="8.5"></circle>
+                        <path
+                          d="M12 7.8V12l3 1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="ec-detail-content">
+                      <span class="ec-detail-label">Time</span>
+                      <span class="ec-detail-value">7:30 pm onwards</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== OUR STORY SECTION ==================== -->
+      <section
+        id="our-story"
+        class="our-story"
+        aria-labelledby="our-story-title"
+      >
+        <!-- Four Floral Corner Artwork Placeholders -->
+        <div class="story-corners" aria-hidden="true">
+          <img
+            class="story-corner story-corner--tl"
+            src="assets/story_bg_1.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="story-corner story-corner--tr"
+            src="assets/story_bg_2.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="story-corner story-corner--bl"
+            src="assets/story_bg_4.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+          <img
+            class="story-corner story-corner--br"
+            src="assets/story_bg_3.webp"
+            alt=""
+            onerror="this.classList.add('is-placeholder')"
+          />
+        </div>
+
+        <!-- Top Header & Couple Portrait -->
+        <header class="story-header">
+          <div class="story-intro">
+            <p class="floral-section-label">Our Story</p>
+            <h2 id="our-story-title">
+              Different paths,<br />one everyday beginning.
+            </h2>
+
+            <div class="story-heart-divider" aria-hidden="true">
+              <span></span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+                ></path>
+              </svg>
+              <span></span>
+            </div>
+
+            <p class="story-introduction">
+              From random chats to routine plans, it was the simple, normal days
+              together that started feeling like home.
+            </p>
+          </div>
+
+          <div class="story-portrait">
+            <img
+              class="story-character"
+              src="assets/story/story-hero-couple.png"
+              alt="Couple sharing a relaxed moment"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'flex';
+              "
+            />
+            <div
+              class="story-img-placeholder story-img-placeholder--hero"
+              style="display: none"
+            >
+              <span>Our Story Couple Image</span>
+              <small><code>assets/story/story-hero-couple.png</code></small>
+            </div>
+          </div>
+        </header>
+
+        <!-- Four Everyday Milestones -->
+        <div class="story-journey">
+          <ol class="story-milestones">
+            <li class="story-milestone">
+              <div class="story-image-frame">
+                <img
+                  class="story-milestone-image"
+                  src="assets/story/milestone-met.png"
+                  alt="We Met milestone"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div
+                  class="story-img-placeholder story-img-placeholder--circle"
+                  style="display: none"
+                >
+                  <span>We Met</span>
+                  <small><code>milestone-met.png</code></small>
+                </div>
+              </div>
+              <div class="story-milestone-copy">
+                <span class="story-milestone-icon" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="m2 8 10-5 10 5-10 5ZM6 10v6c4 3 8 3 12 0v-6M22 8v8"
+                    ></path>
+                  </svg>
+                </span>
+                <h3>We Met</h3>
+                <p>
+                  We crossed paths at a regular gathering and ended up talking
+                  way longer than planned over easy, unhurried conversation.
+                </p>
+              </div>
+            </li>
+
+            <li class="story-milestone">
+              <div class="story-image-frame">
+                <img
+                  class="story-milestone-image"
+                  src="assets/story/milestone-grew.png"
+                  alt="We Grew milestone"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div
+                  class="story-img-placeholder story-img-placeholder--circle"
+                  style="display: none"
+                >
+                  <span>We Grew</span>
+                  <small><code>milestone-grew.png</code></small>
+                </div>
+              </div>
+              <div class="story-milestone-copy">
+                <span class="story-milestone-icon" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+                    ></path>
+                  </svg>
+                </span>
+                <h3>We Grew</h3>
+                <p>
+                  Late-evening calls, quick food runs, and sharing small updates
+                  from busy days turned into the best part of our routines.
+                </p>
+              </div>
+            </li>
+
+            <li class="story-milestone">
+              <div class="story-image-frame">
+                <img
+                  class="story-milestone-image"
+                  src="assets/story/milestone-explored.png"
+                  alt="We Explored milestone"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div
+                  class="story-img-placeholder story-img-placeholder--circle"
+                  style="display: none"
+                >
+                  <span>We Explored</span>
+                  <small><code>milestone-explored.png</code></small>
+                </div>
+              </div>
+              <div class="story-milestone-copy">
+                <span class="story-milestone-icon" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m21 3-6 18-4-8-8-4ZM11 13 21 3"></path>
+                  </svg>
+                </span>
+                <h3>We Connected</h3>
+                <p>
+                  Getting to know each other's quirks, routines, and sense of
+                  humor brought plenty of easy laughs along the way.
+                </p>
+              </div>
+            </li>
+
+            <li class="story-milestone">
+              <div class="story-image-frame">
+                <img
+                  class="story-milestone-image"
+                  src="assets/story/milestone-forever.png"
+                  alt="Now, Forever milestone"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div
+                  class="story-img-placeholder story-img-placeholder--circle"
+                  style="display: none"
+                >
+                  <span>Now, Forever</span>
+                  <small><code>milestone-forever.png</code></small>
+                </div>
+              </div>
+              <div class="story-milestone-copy">
+                <span class="story-milestone-icon" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M13 15a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM23 15a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM5 5l2-3 2 3-2 3ZM15 5l2-3 2 3-2 3Z"
+                    ></path>
+                  </svg>
+                </span>
+                <h3>Now, Forever</h3>
+                <p>
+                  Now we are getting ready for the next chapter with our family
+                  and friends right beside us to kick things off.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Casual Closing Line -->
+        <p class="story-closing">
+          <span>Lots more ordinary days and good times ahead together.</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+            ></path>
+          </svg>
+        </p>
+      </section>
+
+      <!-- ==================== WEDDING NOTES SECTION ==================== -->
+      <section class="note-shell" aria-labelledby="note-title">
+        <div class="note-shell__header">
+          <p class="floral-section-label">Wedding Notes</p>
+          <h2 id="note-title">A Note From Us</h2>
+        </div>
+
+        <blockquote class="note-shell__quote">
+          <span class="note-shell__quote-mark" aria-hidden="true">&ldquo;</span>
+          <div class="note-shell__lines">
+            <p class="note-shell__line">
+              Your presence will make our celebrations complete. We look forward
+              to sharing these special moments with you.
+            </p>
+          </div>
+        </blockquote>
+
+        <p class="note-shell__family-line">&mdash; Riddhi &amp; Sanket</p>
+      </section>
+    </main>
+
+    <!-- ==================== MINIMAL FOOTER ==================== -->
+    <footer class="floral-footer">
+      <div class="floral-footer-ornament" aria-hidden="true">
+        <span></span>
+        <b>&bull;&bull;&bull;</b>
+        <span></span>
+      </div>
+      <p class="floral-footer-credit">
+        Made by <span class="floral-heart" aria-label="love">&hearts;</span>
+      </p>
+    </footer>
+
+    <!-- Floating Background Music Button -->
+    <aside class="music-player" aria-label="Wedding background music">
+      <audio
+        id="bg-music"
+        preload="none"
+        loop
+        src="assets/audio_bg.mp3"
+      ></audio>
+      <button
+        type="button"
+        class="music-toggle"
+        id="music-toggle"
+        aria-pressed="false"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M9 18V5l11-2v13M9 9l11-2"></path>
+          <ellipse cx="6" cy="18" rx="3" ry="2.5"></ellipse>
+          <ellipse cx="17" cy="16" rx="3" ry="2.5"></ellipse>
+        </svg>
+        <span id="music-label">Play music</span>
+      </button>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
