@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCountdown();
   initMusicPlayer();
   initFloatingPetals();
+  initScrollReveal();
 });
 
 /* 1. Live Wedding Countdown */
@@ -54,27 +55,48 @@ function initMusicPlayer() {
 
   audio.volume = 0.35;
 
-  audio.play().then(() => {
-    toggleBtn.setAttribute("aria-pressed", "true");
-    label.textContent = "Pause music";
-  }).catch(() => {
-    // Browsers may block audible autoplay until the visitor interacts.
+  function syncPlaybackState() {
+    const isPlaying = !audio.paused;
+    toggleBtn.setAttribute("aria-pressed", String(isPlaying));
+    label.textContent = isPlaying ? "Pause music" : "Play music";
+  }
+
+  audio.addEventListener("play", syncPlaybackState);
+  audio.addEventListener("pause", syncPlaybackState);
+
+  function tryAutoplay() {
+    audio.play().catch(() => {
+      // Audible autoplay can be blocked until a visitor interacts with the page.
+    });
+  }
+
+  function startAfterInteraction(event) {
+    if (toggleBtn.contains(event.target) || !audio.paused) return;
+    tryAutoplay();
+  }
+
+  document.addEventListener("pointerdown", startAfterInteraction);
+  document.addEventListener("keydown", startAfterInteraction);
+
+  audio.addEventListener("playing", () => {
+    document.removeEventListener("pointerdown", startAfterInteraction);
+    document.removeEventListener("keydown", startAfterInteraction);
   });
+
+  tryAutoplay();
 
   toggleBtn.addEventListener("click", async () => {
     if (audio.paused) {
       try {
         await audio.play();
-        toggleBtn.setAttribute("aria-pressed", "true");
-        label.textContent = "Pause music";
       } catch {
         label.textContent = "Audio unavailable";
+        return;
       }
     } else {
       audio.pause();
-      toggleBtn.setAttribute("aria-pressed", "false");
-      label.textContent = "Play music";
     }
+    syncPlaybackState();
   });
 }
 
@@ -98,4 +120,80 @@ function initFloatingPetals() {
 
     layer.appendChild(petal);
   }
+}
+
+/* 4. Scroll Reveal Animations */
+function initScrollReveal() {
+  const revealSelectors = [
+    ".floral-hero-copy > *",
+    ".floral-hero-portrait",
+    ".hero-scroll-down",
+    ".inv-card__inner > *",
+    ".celebrations-shell > .floral-section-label",
+    ".celebrations-shell > #celebrations-title",
+    ".celebrations-introduction",
+    ".floral-event-nav",
+    ".ec-layout > .ec-title-section",
+    ".ec-layout > .ec-image-panel",
+    ".ec-layout > .ec-details-section",
+    ".story-intro > *",
+    ".story-portrait",
+    ".story-milestone > .story-image-frame",
+    ".story-milestone > .story-milestone-copy",
+    ".story-closing",
+    ".note-shell__header > *",
+    ".note-shell__quote",
+    ".note-shell__family-line",
+    ".floral-footer-ornament",
+    ".floral-footer-credit",
+  ];
+
+  const elements = document.querySelectorAll(revealSelectors.join(","));
+  const heroElements = document.querySelectorAll(
+    ".floral-hero-copy > *, .floral-hero-portrait, .hero-scroll-down",
+  );
+  const heroElementSet = new Set(heroElements);
+  const siblingOrder = new Map();
+
+  elements.forEach((element) => {
+    const parent = element.parentElement;
+    const order = siblingOrder.get(parent) || 0;
+    siblingOrder.set(parent, order + 1);
+    element.classList.add("scroll-reveal");
+    element.style.setProperty("--reveal-delay", `${Math.min(order * 90, 360)}ms`);
+  });
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    elements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      heroElements.forEach((element) => element.classList.add("is-visible"));
+    });
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach((element) => {
+      if (!heroElementSet.has(element)) element.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -5% 0px" },
+  );
+
+  elements.forEach((element) => {
+    if (!heroElementSet.has(element)) observer.observe(element);
+  });
 }
