@@ -50,15 +50,15 @@ function initCountdown() {
 function initMusicPlayer() {
   const audio = document.getElementById("bg-music");
   const toggleBtn = document.getElementById("music-toggle");
-  const label = document.getElementById("music-label");
-  if (!audio || !toggleBtn || !label) return;
+  const entryGate = document.getElementById("entry-gate");
+  if (!audio || !toggleBtn) return;
 
   audio.volume = 0.35;
 
   function syncPlaybackState() {
     const isPlaying = !audio.paused;
     toggleBtn.setAttribute("aria-pressed", String(isPlaying));
-    label.textContent = isPlaying ? "Pause music" : "Play music";
+    toggleBtn.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
   }
 
   audio.addEventListener("play", syncPlaybackState);
@@ -71,26 +71,61 @@ function initMusicPlayer() {
   }
 
   function startAfterInteraction(event) {
-    if (toggleBtn.contains(event.target) || !audio.paused) return;
+    if (
+      (entryGate && entryGate.contains(event.target)) ||
+      toggleBtn.contains(event.target) ||
+      !audio.paused
+    ) return;
     tryAutoplay();
   }
 
-  document.addEventListener("pointerdown", startAfterInteraction);
+  const interactionEvents = "PointerEvent" in window
+    ? ["pointerdown"]
+    : ["touchstart", "click"];
+
+  interactionEvents.forEach((eventName) => {
+    document.addEventListener(eventName, startAfterInteraction);
+  });
   document.addEventListener("keydown", startAfterInteraction);
 
   audio.addEventListener("playing", () => {
-    document.removeEventListener("pointerdown", startAfterInteraction);
+    interactionEvents.forEach((eventName) => {
+      document.removeEventListener(eventName, startAfterInteraction);
+    });
     document.removeEventListener("keydown", startAfterInteraction);
   });
 
   tryAutoplay();
+
+  const entryButton = document.getElementById("entry-gate-open");
+  if (entryGate && entryButton) {
+    entryButton.addEventListener("click", () => {
+      if (entryGate.classList.contains("is-opening")) return;
+
+      if (audio.paused) {
+        audio.play().catch(() => {
+          toggleBtn.setAttribute("aria-label", "Audio unavailable");
+        });
+      }
+
+      entryGate.classList.add("is-opening");
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      window.setTimeout(() => {
+        entryGate.remove();
+        document.body.classList.remove("has-entry-gate");
+        document.getElementById("main").focus();
+      }, prefersReducedMotion ? 100 : 1700);
+    });
+  }
 
   toggleBtn.addEventListener("click", async () => {
     if (audio.paused) {
       try {
         await audio.play();
       } catch {
-        label.textContent = "Audio unavailable";
+        toggleBtn.setAttribute("aria-label", "Audio unavailable");
         return;
       }
     } else {

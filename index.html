@@ -38,11 +38,46 @@
 
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="has-entry-gate">
+    <div class="entry-gate" id="entry-gate">
+      <button
+        class="entry-gate__envelope"
+        id="entry-gate-open"
+        type="button"
+        aria-label="Open the wedding invitation and play music"
+      >
+        <span
+          class="entry-gate__fold entry-gate__fold--left"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="entry-gate__fold entry-gate__fold--right"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="entry-gate__fold entry-gate__fold--bottom"
+          aria-hidden="true"
+        ></span>
+        <span class="entry-gate__flap" aria-hidden="true"></span>
+
+        <span class="entry-gate__content">
+          <span class="entry-gate__blessing">|| Shri Ganeshay Namah ||</span>
+          <span class="entry-gate__seal">
+            <img src="assets/lord_ganesha.svg" alt="" />
+          </span>
+          <span class="entry-gate__names"
+            >Sanket <span>&amp;</span> Riddhi</span
+          >
+          <span class="entry-gate__invitation">Wedding Invitation</span>
+          <span class="entry-gate__tap">Tap to open</span>
+        </span>
+      </button>
+    </div>
+
     <!-- Subtle Falling Petals Layer -->
     <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <!-- ==================== HERO / HEADER SECTION ==================== -->
       <section class="floral-hero" aria-labelledby="couple-names">
         <!-- 1. Hero Background Image Placeholder -->
@@ -999,6 +1034,7 @@
         type="button"
         class="music-toggle"
         id="music-toggle"
+        aria-label="Play music"
         aria-pressed="false"
       >
         <svg
@@ -1013,8 +1049,12 @@
           <path d="M9 18V5l11-2v13M9 9l11-2"></path>
           <ellipse cx="6" cy="18" rx="3" ry="2.5"></ellipse>
           <ellipse cx="17" cy="16" rx="3" ry="2.5"></ellipse>
+          <path
+            class="music-toggle__slash"
+            d="M2 22 22 2"
+            stroke-linecap="round"
+          ></path>
         </svg>
-        <span id="music-label">Play music</span>
       </button>
     </aside>
 

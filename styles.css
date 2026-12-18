@@ -42,6 +42,206 @@ body {
   position: relative;
 }
 
+body.has-entry-gate {
+  overflow: hidden;
+}
+
+.entry-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #690f1b;
+  opacity: 1;
+  transition:
+    opacity 700ms ease 950ms,
+    visibility 0s linear 1650ms;
+}
+
+.entry-gate::before {
+  position: absolute;
+  z-index: 6;
+  inset: clamp(12px, 2.5vw, 28px);
+  border: 1px solid rgba(197, 155, 95, 0.62);
+  content: "";
+  pointer-events: none;
+}
+
+.entry-gate__envelope {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  color: #682b32;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255, 255, 255, 0.92), transparent 62%),
+    repeating-linear-gradient(45deg, rgba(132, 91, 62, 0.025) 0 1px, transparent 1px 5px),
+    linear-gradient(135deg, #fffaf0, #f1e4d1 54%, #fff9ee);
+  cursor: pointer;
+  isolation: isolate;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.entry-gate__envelope:focus-visible {
+  outline: 3px solid #c59b5f;
+  outline-offset: -7px;
+}
+
+.entry-gate__fold {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.entry-gate__fold--left {
+  clip-path: polygon(0 15%, 50% 50%, 0 85%);
+  background: linear-gradient(90deg, rgba(193, 167, 130, 0.12), rgba(255, 255, 255, 0.36));
+}
+
+.entry-gate__fold--right {
+  clip-path: polygon(100% 15%, 50% 50%, 100% 85%);
+  background: linear-gradient(270deg, rgba(193, 167, 130, 0.12), rgba(255, 255, 255, 0.36));
+}
+
+.entry-gate__fold--bottom {
+  clip-path: polygon(0 85%, 50% 50%, 100% 85%, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(209, 186, 152, 0.08), rgba(164, 129, 91, 0.12));
+}
+
+.entry-gate__flap {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 56%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #fffdf6, #f3eadc);
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transition: transform 1250ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.entry-gate__content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 34rem);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.entry-gate__blessing {
+  margin-bottom: clamp(1.3rem, 5vh, 3rem);
+  color: #8c6441;
+  font-size: clamp(0.63rem, 2.8vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.entry-gate__seal {
+  display: grid;
+  width: clamp(76px, 19vw, 104px);
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: 1.2rem;
+  border: 1px solid #d5b97f;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f6e8c9 0 54%, transparent 55%),
+    linear-gradient(145deg, #8a1e2b, #5c101b);
+  box-shadow:
+    0 5px 14px rgba(67, 24, 21, 0.22),
+    inset 0 0 0 4px rgba(255, 244, 215, 0.18);
+  transition:
+    transform 500ms ease,
+    opacity 400ms ease;
+}
+
+.entry-gate__seal img {
+  width: 42%;
+  height: 46%;
+  object-fit: contain;
+}
+
+.entry-gate__names {
+  font-family: var(--font-script);
+  font-size: clamp(3.2rem, 13vw, 5.2rem);
+  line-height: 0.95;
+  color: #702d3c;
+}
+
+.entry-gate__names span {
+  padding: 0 0.12em;
+  color: #bd985e;
+  font-family: var(--font-serif);
+  font-size: 0.65em;
+}
+
+.entry-gate__invitation {
+  margin-top: 0.85rem;
+  color: #876341;
+  font-family: var(--font-serif);
+  font-size: clamp(0.86rem, 3.6vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.entry-gate__tap {
+  margin-top: clamp(2.2rem, 7vh, 4rem);
+  color: #956f4e;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: entryGatePulse 1.8s ease-in-out infinite;
+}
+
+.entry-gate.is-opening {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.entry-gate.is-opening .entry-gate__flap {
+  transform: rotateX(180deg);
+}
+
+.entry-gate.is-opening .entry-gate__seal {
+  opacity: 0;
+  transform: scale(1.35);
+}
+
+@keyframes entryGatePulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-gate,
+  .entry-gate__flap,
+  .entry-gate__seal {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+
+  .entry-gate__tap {
+    animation: none;
+  }
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -596,9 +796,11 @@ img {
 .music-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  border-radius: 999px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.9);
   background: rgba(92, 36, 50, 0.9);
   color: #fff8f5;
@@ -616,6 +818,15 @@ img {
 .music-toggle:hover {
   transform: translateY(-2px);
   background: var(--accent-rose);
+}
+
+.music-toggle__slash {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.music-toggle[aria-pressed="true"] .music-toggle__slash {
+  opacity: 1;
 }
 
 /* ==================== 4. RESPONSIVE BREAKPOINTS ==================== */
